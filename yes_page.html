@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>You Said Yes!</title>
+    <link rel="stylesheet" href="yes_style.css" />
+</head>
+
+<body>
+    <div class="container">
+        <h1 class="header_text">You said YES! 💍</h1>
+        <div class="gif_container">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExc2RsYWFjMWo0cjd2amhnbHpvMm11dzEwcnJhdHBmbmRycWNua25jMyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/10UeedrT5MIfPG/giphy.gif"
+                alt="Happy GIF" />
+        </div>
+    </div>
+
+    <!-- Confetti library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        // Function to launch a confetti burst
+        function launchConfetti() {
+            confetti({
+                particleCount: 500,
+                spread: 100,
+                origin: { y: 0.6 }
+            });
+            // Optional smaller burst
+            setTimeout(() => {
+                confetti({
+                    particleCount: 100,
+                    spread: 100,
+                    origin: { y: 0.6 }
+                });
+            }, 500);
+        }
+
+        window.onload = () => {
+            launchConfetti();
+            // Repeat confetti burst every 1 second (1000 ms)
+            setInterval(launchConfetti, 2000);
+        };
+    </script>
+
+</body>
+
+</html>
